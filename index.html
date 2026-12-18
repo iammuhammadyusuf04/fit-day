@@ -23,6 +23,7 @@
   <nav>
     <button data-tab="today"><i>🏋️</i>Bugun</button>
     <button data-tab="plan"><i>📅</i>Reja</button>
+    <button data-tab="cardio"><i>🏃</i>Kardio</button>
     <button data-tab="lib"><i>📚</i>Mashqlar</button>
     <button data-tab="weight"><i>⚖️</i>Vazn</button>
     <button data-tab="me"><i>⚙️</i>Profil</button>
@@ -36,25 +37,40 @@
 
   <div id="sheet" role="dialog" aria-modal="true" hidden></div>
 
-  <div id="circuit" role="dialog" aria-modal="true" hidden>
-    <div id="cScene" hidden></div>
-    <div id="cPhase"></div>
+  <div id="mini" hidden>
+    <button id="miniOpen" aria-label="Taymerni to‘liq ochish"><span id="miniPhase"></span><span id="miniName"></span></button>
+    <b id="miniNum"></b>
+    <button id="miniPause" aria-label="Pauza">⏸</button>
+    <button id="miniSkip" aria-label="Keyingi bosqichga o‘tish">›</button>
+  </div>
+
+  <div id="circuit" role="dialog" aria-modal="true" aria-label="Kardio taymeri" hidden>
+    <div id="cTop">
+      <button id="cStop" aria-label="To‘xtatish">✕</button>
+      <div id="cPhase"></div>
+      <button id="cMin" aria-label="Kichraytirish: taymer ekran tepasida qoladi">▾</button>
+    </div>
     <div id="cNum"></div>
-    <div id="cName"></div>
-    <div id="cTip"></div>
-    <div id="cMeta"></div>
     <div id="cBarBox"><div id="cBar"></div></div>
-    <div id="cNext"></div>
+    <div id="cMeta"></div>
+    <div id="cTotal"></div>
+    <div id="cMid">
+      <div id="cScene" hidden></div>
+      <div id="cName"></div>
+      <div id="cTip"></div>
+      <div id="cNext"></div>
+    </div>
     <div class="ctl run">
-      <button id="cPause">Pauza</button>
+      <button id="cBack" aria-label="Oldingi bosqich">‹</button>
+      <button id="cPause">⏸ Pauza</button>
       <button id="cSkip">Keyingisi ›</button>
-      <button id="cStop">To‘xtatish</button>
     </div>
     <div class="ctl fin"><button id="cClose">Yopish</button></div>
   </div>
 
   <script src="scenes.js"></script>
   <script src="scenes-cardio.js"></script>
+  <script src="scenes-cardio2.js"></script>
   <script src="scenes-lower.js"></script>
   <script src="scenes-upper.js"></script>
   <script src="scenes-core.js"></script>

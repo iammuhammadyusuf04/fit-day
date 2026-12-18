@@ -1,7 +1,7 @@
-const CACHE = 'fitday-v5';
+const CACHE = 'fitday-v6';
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'gym.js', 'manifest.webmanifest',
-  'scenes.js', 'scenes-cardio.js', 'scenes-lower.js', 'scenes-upper.js', 'scenes-core.js', 'scenes-stretch.js',
+  'scenes.js', 'scenes-cardio.js', 'scenes-cardio2.js', 'scenes-lower.js', 'scenes-upper.js', 'scenes-core.js', 'scenes-stretch.js',
   'icons/icon-192.png', 'icons/icon-512.png',
 ];
 

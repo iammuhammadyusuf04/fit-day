@@ -2,7 +2,7 @@
 
 // ---------- Ma'lumotlar (faqat telefonda, localStorage) ----------
 const KEY = 'fitday.v1';
-const fresh = () => ({ startDate: null, height: '', goal: '', weights: [], done: {}, pick: {}, extra: {}, kg: {}, sound: true, awake: true, helpSeen: false });
+const fresh = () => ({ startDate: null, height: '', goal: '', weights: [], done: {}, pick: {}, extra: {}, kg: {}, sound: true, awake: true, helpSeen: false, cardio: {} });
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 let S;
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = fresh(); }
@@ -55,6 +55,17 @@ function amountOf(id) {
 const sessionSecs = key => SESSIONS[key].steps(level()).reduce((a, s) => a + s.secs, 0);
 const sessionMins = key => Math.round(sessionSecs(key) / 60);
 
+// Kardio daqiqalari: S.cardio[sana] = daqiqa (taymer tugaganda yoki to‘xtatilganda yoziladi)
+const WEEK_GOAL = 150;
+function weekMinutes() {
+  const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  let m = 0;
+  for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); m += (S.cardio || {})[ymd(d)] || 0; }
+  return m;
+}
+const todayMinutes = () => (S.cardio || {})[today()] || 0;
+function logMinutes(min) { const d = today(); S.cardio = S.cardio || {}; S.cardio[d] = (S.cardio[d] || 0) + min; save(); }
+
 function exercises(type) {
   const l = level();
   return (PLAN[type] || []).map(p => {
@@ -66,6 +77,7 @@ function exercises(type) {
     return {
       id: p.ex, name: x.name, eq: EQUIP[x.eq].name, amount: min ? `${min} daqiqa` : amountOf(p.ex), tip: p.tip || x.tip, info: p.ex, scene: p.ex,
       timer: x.kind === 'hold' ? x.n + l * 5 : 0, weight: x.kind === 'sets',
+      quick: x.cat === 'cardio' && min ? { min, warm: !!p.warm } : null,
     };
   });
 }
@@ -109,13 +121,18 @@ function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const st = streak();
   $('streak').textContent = st ? `🔥 ${st} kun` : 'Boshlaymiz!';
-  ({ today: renderToday, plan: renderPlan, lib: renderLib, weight: renderWeight, me: renderMe })[tab]();
+  ({ today: renderToday, plan: renderPlan, cardio: renderCardio, lib: renderLib, weight: renderWeight, me: renderMe })[tab]();
 }
 
 // Trenajor rasmi (bosilsa animatsiya va tushuntirish ochiladi)
 const thumb = id => SCENES[id] ? `<button class="thumb" data-info="${id}" aria-label="Animatsiyani ko‘rish">${sceneSVG(id)}</button>` : '';
 const infoBtn = id => EX[id] ? `<button class="info" data-info="${id}" aria-label="Qanday bajariladi">ⓘ</button>` : '';
 const lastKg = id => S.kg[id] ? ` · oxirgi: <b>${S.kg[id]} kg</b>` : '';
+
+// “▶ Taymer” tugmalari: to‘liq seans (data-session) yoki reja qatoridagi aniq daqiqa (data-run)
+const goBtn = (attrs, label) => `<button class="btn sm runb" ${attrs}>▶ ${label}</button>`;
+const sesBtn = (id, short) => EX[id] && EX[id].run ? goBtn(`data-session="${EX[id].run}"`, short ? 'Taymer' : `Taymer<span class="rm"> · ~${sessionMins(EX[id].run)} daq.</span>`) : '';
+const QUICK = {};
 
 function sessionButton(key) {
   return `<button class="btn run" data-session="${key}">▶ Taymer bilan boshlash
@@ -132,7 +149,7 @@ function extrasCard(date) {
     return `<div class="ex ${d ? 'done' : ''}">
       <button class="chk" data-xex="${id}">${d ? '✓' : ''}</button>
       ${thumb(id)}
-      <div class="grow"><div class="name">${EX[id].name}</div><div class="eqn">🏋️ ${EQUIP[EX[id].eq].name}</div><div class="muted">${amountOf(id)}${lastKg(id)}</div></div>
+      <div class="grow"><div class="name">${EX[id].name}</div><div class="eqn">🏋️ ${EQUIP[EX[id].eq].name}</div><div class="muted">${amountOf(id)}${lastKg(id)}</div>${sesBtn(id, true)}</div>
       <button class="info del" data-unx="${id}" aria-label="Olib tashlash">✕</button>
     </div>`;
   }).join('');
@@ -170,12 +187,14 @@ function renderToday() {
     html += `<p class="muted">👆 Trenajor rasmini bossangiz — animatsiya va qanday bajarilishi chiqadi.</p>`;
     ex.forEach(e => {
       const d = isDone(date, e.id);
+      if (e.quick) QUICK[e.id] = e.tip;
       html += `<div class="ex ${d ? 'done' : ''}">
         <button class="chk" data-ex="${e.id}">${d ? '✓' : ''}</button>
         ${thumb(e.scene)}
         <div class="grow"><div class="name">${e.name}</div><div class="eqn">🏋️ ${e.eq}</div>
-        <div class="muted">${e.amount}${e.tip ? ' · ' + e.tip : ''}${e.weight ? lastKg(e.id) : ''}</div></div>
-        ${e.timer ? `<button class="btn sec sm" data-timer="${e.timer}">⏱</button>` : ''}
+        <div class="muted">${e.amount}${e.tip ? ' · ' + e.tip : ''}${e.weight ? lastKg(e.id) : ''}</div>
+        ${e.quick ? goBtn(`data-run="${e.id}" data-min="${e.quick.min}" data-warm="${e.quick.warm ? 1 : 0}"`, 'Taymer') : ''}
+        ${e.timer ? `<button class="btn sec sm" data-timer="${e.timer}">⏱ ${e.timer} s</button>` : ''}</div>
         ${infoBtn(e.info)}
       </div>`;
     });
@@ -184,6 +203,8 @@ function renderToday() {
     if (p.ok) html += `<div class="card" style="margin-top:12px">🎉 Barakalla! Bugungi reja bajarildi.</div>`;
   }
   html += extrasCard(date);
+  html += `<div class="tip" style="margin-top:12px">🏃 Boshqa kardio kerakmi? <b>${Object.keys(EX).filter(id => EX[id].cat === 'cardio').length} ta</b> kardio mashq, tayyor seanslar va sekundomer — “Kardio” bo‘limida. Bu hafta: <b>${weekMinutes()}/${WEEK_GOAL}</b> daqiqa.
+    <div><button class="chip" data-go="cardio">Kardio bo‘limiga o‘tish ›</button></div></div>`;
   html += `<div class="tip" style="margin-top:12px">💧 Zalga suv shishasini olib boring · 🍽 Shirinlik va gazli ichimliklarni kamaytiring · 😴 Yaxshi uxlang</div>`;
   view.innerHTML = html;
 }
@@ -227,7 +248,7 @@ const libIds = () => {
 function libRow(id) {
   const x = EX[id], on = extrasOf(today()).includes(id);
   return `<div class="prow">${thumb(id)}<div class="grow"><div class="name">${x.name}</div>
-    <div class="muted">${EQUIP[x.eq].name} · ${LV[x.lvl - 1]} · ${amountOf(id)}</div></div>
+    <div class="muted">${EQUIP[x.eq].name} · ${LV[x.lvl - 1]} · ${amountOf(id)}</div>${sesBtn(id)}</div>
     <button class="add ${on ? 'on' : ''}" data-add="${id}" aria-label="${on ? 'Bugundan olib tashlash' : 'Bugunga qo‘shish'}">${on ? '✓' : '+'}</button></div>`;
 }
 
@@ -251,9 +272,9 @@ function renderLib() {
   view.innerHTML = `
     <details class="card first"><summary><h2>🧭 Zalga birinchi marta</h2></summary>
       ${FIRST_TIME.map(([i, t, d]) => `<div class="ft"><b>${i} ${t}</b><div class="muted">${d}</div></div>`).join('')}</details>
-    <div class="card"><h2>⚡ Kardio seanslari</h2>
-      <p class="muted">Taymer qaysi trenajorda nima qilishni bosqichma-bosqich aytadi (tezlik, qiyalik, qarshilik) va animatsiya ko‘rsatadi.</p>
-      ${Object.keys(SESSIONS).map(sessionRow).join('')}</div>
+    <div class="card"><h2>🏃 Kardio</h2>
+      <p class="muted">Hamma kardio mashqlari (${Object.keys(EX).filter(id => EX[id].cat === 'cardio').length} ta), tayyor seanslar va erkin sekundomer endi alohida “Kardio” bo‘limida — har birida ▶ taymer tugmasi bor.</p>
+      <button class="btn sec" data-go="cardio">Kardio bo‘limiga o‘tish</button></div>
     <div class="card"><h2>Barcha mashqlar <span class="muted" id="libCount"></span></h2>
       <input id="libQ" type="search" placeholder="Qidirish: leg press, orqa, begovaya…" autocomplete="off">
       <div class="chips" id="libCats"></div>
@@ -261,6 +282,42 @@ function renderLib() {
       <div id="libList"></div></div>`;
   $('libQ').value = libQ;
   updateLib();
+}
+
+// Kardio bo‘limi: hamma kardio mashqlari bir joyda, har birida ▶ taymer
+const MACHINE_EQ = ['treadmill', 'elliptical', 'velo', 'recumbent', 'spinbike', 'airbike', 'rower', 'skierg', 'stairs'];
+const cardioIds = () => Object.keys(EX).filter(id => EX[id].cat === 'cardio').sort((a, b) => EX[a].lvl - EX[b].lvl);
+
+function cardioRow(id) {
+  const x = EX[id], on = extrasOf(today()).includes(id);
+  return `<div class="prow">${thumb(id)}<div class="grow"><div class="name">${x.name}</div>
+    <div class="eqn">🏋️ ${EQUIP[x.eq].name}</div>
+    <div class="muted">${LV[x.lvl - 1]} daraja · ${SESSIONS[x.run].name}</div>${sesBtn(id)}</div>
+    <button class="add ${on ? 'on' : ''}" data-add="${id}" aria-label="${on ? 'Bugundan olib tashlash' : 'Bugunga qo‘shish'}">${on ? '✓' : '+'}</button></div>`;
+}
+
+function renderCardio() {
+  title.textContent = 'Kardio';
+  const ids = cardioIds(), mach = ids.filter(id => MACHINE_EQ.includes(EX[id].eq)), free = ids.filter(id => !MACHINE_EQ.includes(EX[id].eq));
+  const multi = Object.keys(SESSIONS).filter(k => !SESSIONS[k].ex);
+  const w = weekMinutes(), pct = Math.min(100, Math.round(w / WEEK_GOAL * 100));
+  view.innerHTML = `
+    <div class="card"><div class="row between"><h2>Bu hafta kardio</h2><span class="muted">${w} / ${WEEK_GOAL} daqiqa</span></div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <p class="muted kmin">Bugun: <b>${todayMinutes()}</b> daqiqa. Haftasiga kamida ${WEEK_GOAL} daqiqa o‘rtacha kardio tavsiya etiladi (CDC). Taymer tugaganda yoki to‘xtatilganda daqiqalar o‘zi yoziladi.</p></div>
+    <div class="card"><h2>⚡ Tayyor seanslar</h2>
+      <p class="muted">Bir necha trenajorni ketma-ket bajarish: taymer qachon va qayerga o‘tishni ham aytadi.</p>
+      ${multi.map(sessionRow).join('')}</div>
+    <div class="card"><h2>🏃 Trenajorlarda <span class="muted">(${mach.length})</span></h2>
+      <p class="muted">▶ — shu mashqning taymer seansi: animatsiya, tezlik va qarshilik maslahati bilan. “+” — bugungi ro‘yxatga qo‘shish. Rasmni bossangiz — qanday bajarilishi chiqadi.</p>
+      ${mach.map(cardioRow).join('')}</div>
+    <div class="card"><h2>🤸 Trenajorsiz <span class="muted">(${free.length})</span></h2>
+      <p class="muted">Gilam, step, sakrama arqon va jangovar arqonlar — trenajorlar band bo‘lsa ham bajarasiz.</p>
+      ${free.map(cardioRow).join('')}</div>
+    <div class="card"><h2>⏱ Erkin sekundomer</h2>
+      <p class="muted">Rejasiz, o‘zingiz xohlagan trenajorda mashq qilsangiz: sekundomer vaqtni sanaydi, pauza qo‘yish mumkin, tugagach daqiqalar saqlanadi.</p>
+      <button class="btn" data-free>▶ Sekundomerni boshlash</button></div>
+    <div class="tip">⚠️ Nafas qisilsa, bosh aylansa yoki ko‘krakda og‘riq bo‘lsa — darhol to‘xtang. Zarbali mashqlar (sakrama arqon, yoyilish) tizza yoki belingiz og‘risa mos emas — yotiq velotrenajor, ellips va yurishni tanlang.</div>`;
 }
 
 function renderWeight() {
@@ -341,6 +398,7 @@ function openInfo(id) {
     <p class="muted small">🔴 Qizil — ishlayotgan mushaklar · Rasmni bossangiz, to‘xtaydi/davom etadi</p>
     <h2>${x.name}</h2>
     <p class="muted">${CATS[x.cat]} · ${LV[x.lvl - 1]} daraja · odatda ${amountOf(id)}</p>
+    ${x.run ? `<button class="btn run" data-session="${x.run}">▶ Taymer bilan boshlash<small>${SESSIONS[x.run].name} · ~${sessionMins(x.run)} daqiqa</small></button>` : ''}
     <div class="eq"><div class="eqh">🏋️ ${q.name} <span class="muted">· ${q.en}</span></div>
       <div class="muted">🗣 Ruscha: ${q.ru}</div>
       <div class="muted">📍 ${q.zone}</div><p>${q.look}</p></div>
@@ -364,6 +422,8 @@ function closeInfo() {
 $('sheet').onclick = e => {
   const t = e.target;
   if (t.id === 'sheet' || t.closest('[data-close]')) return closeInfo();
+  const ses = t.closest('[data-session]');
+  if (ses) { closeInfo(); return startRun(sessionPlan(ses.dataset.session)); }
   const alt = t.closest('[data-info]');
   if (alt) return openInfo(alt.dataset.info);
   if (t.closest('#anim') || t.id === 'aPlay') {
@@ -394,13 +454,28 @@ function startTimer(sec, label) {
 $('timerStop').onclick = () => { clearInterval(tInt); $('timer').hidden = true; };
 
 // ---------- Kardio seansi taymeri ----------
-// plan: { steps, mark }. Har bosqichda (scene) trenajor animatsiyasi ko‘rsatiladi.
+// plan: { steps, mark, title, key?, free? }. Har bosqichda (scene) trenajor animatsiyasi ko‘rsatiladi.
 const PHASE = { ready: 'TAYYORLANING', warm: 'QIZISH', work: 'ISHLANG!', rest: 'DAM OLING', cool: 'SOVUTISH' };
 let run = null, audio = null;
 
-const sessionPlan = key => ({ steps: SESSIONS[key].steps(level()), mark: ['ses_' + key] });
+const sessionPlan = key => ({ steps: SESSIONS[key].steps(level()), mark: ['ses_' + key], title: SESSIONS[key].name, key });
+// Reja qatoridagi aniq daqiqali kardio (masalan, 5 daqiqa qizish): tayyorlanish + 5 daqiqagacha bloklar
+function quickPlan(id, mins, warm, tip) {
+  const x = EX[id], total = Math.round(mins * 60), k = Math.max(1, Math.ceil(total / 300)), part = Math.floor(total / k);
+  const steps = [{ kind: 'ready', name: x.name, tip: 'Trenajorga o‘ting va o‘zingizga sozlang', secs: 10, scene: id }];
+  for (let n = 0; n < k; n++) steps.push({ kind: warm ? 'warm' : 'work', name: x.name, tip: tip || x.tip, secs: n < k - 1 ? part : total - part * (k - 1), meta: k > 1 ? `Blok ${n + 1}/${k}` : '', scene: id });
+  return { steps, mark: [id], title: x.name };
+}
+const freePlan = () => ({
+  steps: [{ kind: 'work', phase: 'SEKUNDOMER', name: 'Erkin kardio', tip: 'Istalgan trenajorda mashq qiling. Tugagach “Tugatish” ni bosing — vaqt saqlanadi.', secs: 3 * 3600, scene: '' }],
+  mark: [], title: 'Erkin kardio', free: true,
+});
 
-const fmt = s => s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s);
+const pad2 = n => String(n).padStart(2, '0');
+// Teskari sanoq: 59 s gacha oddiy soniya, undan keyin m:ss (soatdan oshsa h:mm:ss)
+const fmt = s => s >= 3600 ? `${Math.floor(s / 3600)}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}` : s >= 60 ? `${Math.floor(s / 60)}:${pad2(s % 60)}` : String(s);
+// O‘sib boruvchi vaqt: har doim m:ss
+const fmtUp = s => s >= 3600 ? fmt(s) : `${Math.floor(s / 60)}:${pad2(s % 60)}`;
 
 function beep(freq, ms) {
   if (!S.sound || !audio) return;
@@ -445,86 +520,173 @@ function touchScreen() {
 addEventListener('pointerdown', touchScreen, true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (run || S.awake)) holdScreen(); });
 
+const curStep = () => run.steps[run.i];
+const leftSecs = () => Math.max(0, Math.ceil((run.paused ? run.left : run.end - Date.now()) / 1000));
+// Haqiqiy mashq vaqti (pauzalar hisobga olinmaydi) — daqiqalar shundan yoziladi
+function activeMs() {
+  if (!run) return 0;
+  return Math.max(0, (run.paused ? run.pauseAt : Date.now()) - run.t0 - run.pausedMs);
+}
+
+function paintPause() {
+  const s = curStep(), phase = run.paused ? 'PAUZA' : (s.phase || PHASE[s.kind]);
+  $('circuit').classList.toggle('paused', run.paused);
+  $('cPhase').textContent = phase;
+  $('miniPhase').textContent = phase;
+  $('cPause').textContent = run.paused ? '▶ Davom etish' : '⏸ Pauza';
+  $('miniPause').textContent = run.paused ? '▶' : '⏸';
+  $('miniPause').setAttribute('aria-label', run.paused ? 'Davom etish' : 'Pauza');
+}
+
+// Sekundlar: katta raqam tepada; kichraytirilganda ham ekran tepasida ko‘rinib turadi
+function paint() {
+  if (!run) return;
+  const s = curStep(), left = leftSecs(), done = run.before[run.i] + s.secs - left;
+  const shown = run.free ? fmtUp(s.secs - left) : fmt(left);
+  $('cNum').textContent = shown;
+  $('miniNum').textContent = shown;
+  $('cBar').style.width = `${run.free ? 0 : done / run.total * 100}%`;
+  $('cTotal').textContent = run.free
+    ? `Erkin rejim · vaqt oshib boradi · jami ${fmtUp(Math.floor(activeMs() / 1000))}`
+    : `Bosqich ${run.i + 1}/${run.steps.length} · o‘tdi ${fmtUp(Math.floor(done))} · qoldi ${fmtUp(Math.max(0, Math.round(run.total - done)))}`;
+}
+
 function showStep() {
-  const s = run.steps[run.i];
-  $('circuit').className = s.kind;
-  $('cPhase').textContent = s.phase || PHASE[s.kind];
+  const s = curStep(), last = run.i === run.steps.length - 1, next = run.steps[run.i + 1];
+  $('circuit').className = s.kind + (run.free ? ' free' : '');
+  $('mini').className = s.kind;
   $('cName').textContent = s.name;
+  $('miniName').textContent = s.name;
   $('cTip').textContent = s.tip || '';
   $('cMeta').textContent = s.meta || '';
-  $('cNext').textContent = run.steps[run.i + 1] ? `Keyingisi: ${run.steps[run.i + 1].name}` : '';
+  $('cNext').textContent = next ? `Keyingisi: ${next.name}` : (run.free ? '' : 'Oxirgi bosqich');
+  $('cSkip').textContent = last ? 'Tugatish ✓' : 'Keyingisi ›';
+  $('miniSkip').textContent = last ? '✓' : '›';
+  $('miniSkip').setAttribute('aria-label', last ? 'Tugatish' : 'Keyingi bosqichga o‘tish');
   const sc = s.scene && SCENES[s.scene] ? s.scene : '';
   if (sc !== run.sceneId) {
     if (run.player) run.player.pause();
     run.player = null; run.sceneId = sc;
     $('cScene').innerHTML = '';
-    if (sc) { run.player = new Player($('cScene'), sc, { labels: false }); if (!STILL) run.player.play(); }
+    if (sc) { run.player = new Player($('cScene'), sc, { labels: false }); if (!STILL && !$('circuit').hidden) run.player.play(); }
   }
   $('cScene').hidden = !sc;
+  paintPause();
 }
 
 function tick() {
-  if (!run || run.paused) return;
-  const s = run.steps[run.i];
-  const left = Math.max(0, Math.ceil((run.end - Date.now()) / 1000));
-  $('cNum').textContent = fmt(left);
-  $('cBar').style.width = `${(run.before[run.i] + s.secs - left) / run.total * 100}%`;
-  if (left > 0 && left <= 3 && left !== run.beeped) { run.beeped = left; beep(740, 90); }
-  if (left === 0) advance(true);
+  if (!run) return;
+  if (!run.paused) {
+    const left = leftSecs();
+    if (!run.free && left > 0 && left <= 3 && left !== run.beeped) { run.beeped = left; beep(740, 90); }
+    if (left === 0) return advance(true);
+  }
+  paint();
 }
 
 // natural=true: bosqich o‘z vaqtida tugadi — keyingisi oldingisining tugash vaqtidan boshlanadi (kechikish yig‘ilmaydi).
-function advance(natural) {
-  run.i++;
-  if (run.i >= run.steps.length) return finishRun();
-  const s = run.steps[run.i];
-  run.paused = false; run.beeped = 0;
-  run.end = (natural ? Math.max(run.end, Date.now() - 1000) : Date.now()) + s.secs * 1000;
-  $('cPause').textContent = 'Pauza';
+function goTo(i, natural) {
+  const s = run.steps[i];
+  run.i = i; run.beeped = 0;
+  if (run.paused) run.left = s.secs * 1000;
+  else run.end = (natural ? Math.max(run.end, Date.now() - 1000) : Date.now()) + s.secs * 1000;
   showStep();
   beep(s.kind === 'work' ? 988 : 523, 250);
   navigator.vibrate?.(s.kind === 'work' ? 250 : [80, 60, 80]);
-  tick();
+  paint();
+}
+function advance(natural) {
+  if (!run) return;
+  if (run.i + 1 >= run.steps.length) return finishRun();
+  goTo(run.i + 1, natural);
+}
+// Oldingi bosqich: hozirgi bosqich endigina boshlangan bo‘lsa — oldingisiga, aks holda hozirgisini boshidan
+function back() {
+  if (!run) return;
+  const el = curStep().secs - leftSecs();
+  goTo(el < 3 && run.i > 0 ? run.i - 1 : run.i, false);
 }
 
 function pauseRun(on) {
   if (!run || run.paused === on) return;
-  if (on) run.left = run.end - Date.now(); else run.end = Date.now() + run.left;
+  const now = Date.now();
+  if (on) { run.left = Math.max(0, run.end - now); run.pauseAt = now; }
+  else { run.end = now + run.left; run.pausedMs += now - run.pauseAt; run.pauseAt = 0; }
   run.paused = on;
-  $('cPause').textContent = on ? 'Davom etish' : 'Pauza';
+  paintPause();
+  if (run.player && !STILL && !$('circuit').hidden) on ? run.player.pause() : run.player.play();
+  paint();
+}
+
+function setMini(on) {
+  $('mini').hidden = !on;
+  document.body.classList.toggle('has-mini', on);
+}
+function openRunner() {
+  if (!run) return;
+  setMini(false);
+  $('circuit').hidden = false;
+  if (run.player && !STILL && !run.paused) run.player.play();
+  paint();
+}
+function minimizeRunner() {
+  if (!run) return;
+  $('circuit').hidden = true;
+  setMini(true);
+  if (run.player) run.player.pause();
+  paint();
 }
 
 function startRun(plan) {
-  const steps = plan.steps;
-  const before = []; let total = 0;
+  if (run) return openRunner();
+  const steps = plan.steps, before = []; let total = 0;
   steps.forEach(s => { before.push(total); total += s.secs; });
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume?.(); } catch { audio = null; }
-  run = { plan, steps, before, total, i: -1, paused: false, beeped: 0, sceneId: null, player: null, timer: setInterval(tick, 200) };
+  const now = Date.now();
+  run = { plan, steps, before, total, i: -1, paused: false, left: 0, end: now, beeped: 0, sceneId: null, player: null, free: !!plan.free, t0: now, pausedMs: 0, pauseAt: 0, timer: setInterval(tick, 200) };
+  setMini(false);
   $('circuit').hidden = false;
   holdScreen();
-  advance();
+  goTo(0, false);
 }
 
 function stopScene() { if (run && run.player) run.player.pause(); }
 
-function endRun() {
-  if (run) { clearInterval(run.timer); stopScene(); }
-  run = null; freeScreen();
+// save=true: bajarilgan daqiqalar kardio hisobiga yoziladi (seans “bajarildi” deb belgilanmaydi)
+function endRun(save) {
+  if (!run) return;
+  const min = Math.floor(activeMs() / 60000);
+  clearInterval(run.timer); stopScene();
+  if (save && min >= 1) logMinutes(min);
+  run = null; freeScreen(); setMini(false);
   $('circuit').hidden = true;
+  render();
 }
 
 function finishRun() {
+  const plan = run.plan, ms = activeMs(), min = Math.floor(ms / 60000);
+  // Seansning kamida yarmi bajarilgan bo‘lsa (yoki erkin sekundomer) — reja belgilanadi; hammasini o‘tkazib yuborgan odam “bajardim” hisoblanmaydi.
+  const credit = run.free || ms >= run.total * 500;
   clearInterval(run.timer); stopScene();
   const date = today();
-  S.done[date] = [...new Set([...(S.done[date] || []), ...run.plan.mark])];
-  save(); run = null; freeScreen();
+  if (credit && plan.mark.length) {
+    const extras = plan.key ? extrasOf(date).filter(id => EX[id].run === plan.key).map(id => 'x:' + id) : [];
+    S.done[date] = [...new Set([...(S.done[date] || []), ...plan.mark, ...extras])];
+  }
+  if (min >= 1) logMinutes(min); else save();
+  run = null; freeScreen(); setMini(false);
+  $('circuit').hidden = false;
   $('circuit').className = 'done';
+  $('mini').className = '';
   $('cScene').hidden = true;
-  $('cPhase').textContent = 'BARAKALLA!';
+  $('cPhase').textContent = credit ? 'BARAKALLA!' : 'SEANS TUGADI';
   $('cNum').textContent = '✓';
-  $('cName').textContent = 'Mashg‘ulot tugadi';
-  $('cTip').textContent = 'Natija saqlandi. Suv iching va yengil cho‘ziling 💧';
-  $('cMeta').textContent = ''; $('cNext').textContent = '';
+  $('cName').textContent = credit ? 'Mashg‘ulot tugadi' : 'Seans qisqartirildi';
+  const saved = min >= 1 ? `${min} daqiqa kardio saqlandi.` : 'Vaqt 1 daqiqadan kam bo‘lgani uchun kardio hisobiga yozilmadi.';
+  $('cTip').textContent = credit
+    ? `${saved} Suv iching va yengil cho‘ziling 💧`
+    : `${saved} Rejadagi qator belgilanmadi (yarmidan kami bajarildi) — xohlasangiz, qo‘lda belgilang.`;
+  $('cMeta').textContent = ''; $('cNext').textContent = ''; $('cTotal').textContent = `Bugun jami: ${todayMinutes()} daqiqa · hafta: ${weekMinutes()}/${WEEK_GOAL}`;
   $('cBar').style.width = '100%';
   beep(784, 150); setTimeout(() => beep(1047, 300), 180);
   navigator.vibrate?.([200, 80, 200, 80, 400]);
@@ -533,11 +695,20 @@ function finishRun() {
 
 $('cPause').onclick = () => run && pauseRun(!run.paused);
 $('cSkip').onclick = () => run && advance();
+$('cBack').onclick = back;
+$('cMin').onclick = minimizeRunner;
 $('cStop').onclick = () => {
-  pauseRun(true);
-  if (confirm('To‘xtatilsinmi? Seans belgilanmaydi.')) endRun(); else pauseRun(false);
+  if (!run) return;
+  const was = run.paused; pauseRun(true);
+  const m = Math.floor(activeMs() / 60000);
+  const msg = run.free ? 'Sekundomer to‘xtatilsinmi?' : 'To‘xtatilsinmi? Seans “bajarildi” deb belgilanmaydi.';
+  if (confirm(msg + (m >= 1 ? ` Bajarilgan ${m} daqiqa kardio hisobga olinadi.` : ''))) endRun(true);
+  else if (!was) pauseRun(false);
 };
 $('cClose').onclick = () => { $('circuit').hidden = true; };
+$('miniOpen').onclick = openRunner;
+$('miniPause').onclick = () => run && pauseRun(!run.paused);
+$('miniSkip').onclick = () => run && advance();
 
 // ---------- Hodisalar ----------
 document.querySelector('nav').onclick = e => {
@@ -560,13 +731,19 @@ view.onclick = e => {
   } else if (t.dataset.unx) {
     toggleExtra(t.dataset.unx); render();
   } else if (t.dataset.add) {
-    toggleExtra(t.dataset.add); updateLib();
+    toggleExtra(t.dataset.add); tab === 'lib' ? updateLib() : render();
   } else if ('cat' in t.dataset) {
     libCat = t.dataset.cat; updateLib();
   } else if (t.dataset.info) {
     openInfo(t.dataset.info);
   } else if (t.dataset.session) {
     startRun(sessionPlan(t.dataset.session));
+  } else if (t.dataset.run) {
+    startRun(quickPlan(t.dataset.run, +t.dataset.min, t.dataset.warm === '1', QUICK[t.dataset.run]));
+  } else if ('free' in t.dataset) {
+    startRun(freePlan());
+  } else if (t.dataset.go) {
+    tab = t.dataset.go; render(); scrollTo(0, 0);
   } else if ('pick' in t.dataset) {
     if (t.dataset.pick) S.pick[today()] = t.dataset.pick; else delete S.pick[today()];
     save(); render();

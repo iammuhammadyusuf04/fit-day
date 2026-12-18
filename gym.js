@@ -30,6 +30,34 @@ const EQUIP = {
     name: 'Zinapoya trenajori', en: 'Stair Climber / Stepper', zone: 'Kardio zonasi',
     look: 'Ikkita pedalli (yoki aylanuvchi zinapoyali) trenajor: pedallar navbat bilan pastga botadi, siz esa zinapoyadan chiqayotgandek bo‘lasiz. Old tomonda tutqich va ekran.',
   },
+  recumbent: {
+    name: 'Yotiq velotrenajor', en: 'Recumbent Bike', zone: 'Kardio zonasi',
+    look: 'Suyanchiqli, keng o‘rindiqli velotrenajor: orqangiz bilan yarim yotib o‘tirasiz, pedallar oldingizda. Og‘irligingiz o‘rindiq va suyanchiqqa tushadi — bel va tizzaga eng yengil kardio trenajor. Ortiqcha vazn yoki bel og‘rig‘i bo‘lsa, eng qulayi shu.',
+  },
+  spinbike: {
+    name: 'Spin velosiped (sayk-bayk)', en: 'Indoor Cycling / Spin Bike', zone: 'Kardio zonasi',
+    look: 'Og‘ir g‘ildirakli, sportcha velotrenajor: rul va o‘rindiq balandligi sozlanadi, pedallarda tasma bor. G‘ildirak yonidagi qizil tugma qarshilikni sozlaydi: soat strelkasi bo‘yicha burasangiz og‘irlashadi, pastga bossangiz — favqulodda tormoz. G‘ildirak og‘ir va pedal bilan birga aylanadi: oyoqni pedaldan birdan olmang.',
+  },
+  airbike: {
+    name: 'Havo velotrenajori (Air Bike)', en: 'Air Bike / Assault Bike', zone: 'Kardio zonasi',
+    look: 'Katta parrakli g‘ildirakli velotrenajor, ikkita harakatlanuvchi dastasi bor: oyoq ham, qo‘l ham ishlaydi. Qarshilik tugmasi yo‘q — qanchalik tez aylantirsangiz, parrak shunchalik og‘ir bo‘ladi (havo qarshiligi), yuklamani o‘zingiz boshqarasiz.',
+  },
+  skierg: {
+    name: 'Chang‘i trenajori (SkiErg)', en: 'SkiErg / Ski Machine', zone: 'Kardio zonasi',
+    look: 'Baland ustunli trenajor: tepada g‘ildirak qutisi, undan ikkita arqon va tutqich tushib turadi. Tik turib, tutqichlarni tepadan pastga, son yoningizgacha tortasiz — chang‘i tayoqlarini itarishga o‘xshaydi. G‘ildirak yonidagi dastak (damper) qarshilikni sozlaydi.',
+  },
+  rope: {
+    name: 'Sakrama arqon', en: 'Jump Rope / Skipping Rope', zone: 'Funksional zona (yoki gilam zonasi)',
+    look: 'Ikki uchida dastasi bor arqon. Uzunligi shunday bo‘lsin: o‘rtasiga oyog‘ingiz bilan tursangiz, dastalar qo‘ltiq ostiga yetsin. Yumshoq gilamda yoki zalning bo‘sh joyida ishlatiladi.',
+  },
+  step: {
+    name: 'Step platforma', en: 'Aerobic Step / Step Platform', zone: 'Funksional zona (yoki gilam zonasi)',
+    look: 'Past, mustahkam, sirpanmaydigan platforma: balandligi ostiga qo‘yiladigan ko‘targichlar bilan 10–20 sm gacha o‘zgaradi. Guruh darslari xonasida yoki gilam zonasida turadi.',
+  },
+  ropes: {
+    name: 'Jangovar arqonlar (Battle Ropes)', en: 'Battle Ropes', zone: 'Funksional zona',
+    look: 'Uzun (9–15 m), yo‘g‘on, og‘ir arqon: o‘rtasi ustun yoki halqaga mahkamlangan, ikki uchini qo‘lingizga olasiz. Qo‘llar bilan arqonda to‘lqin hosil qilasiz. Yelka, qo‘l va tana uchun kuchli kardio.',
+  },
   legpress: {
     name: 'Oyoq pressi', en: 'Leg Press', zone: 'Kuch mashinalari zonasi',
     look: 'Qiyshaygan o‘rindiq va sirpanuvchi platforma. Siz yarim yotgan holatda oyoqlaringiz bilan platformani itarasiz. Plastinalar (disklar) osiladigan yoki pin bilan og‘irlik tanlanadigan turi bor.',
@@ -270,6 +298,218 @@ const EX = {
       'Tutqichga osilib, oyoq uchida turish.',
       'Juda baland daraja bilan boshlash.',
       'Tizzalarni ichkariga burib qo‘yish.',
+    ],
+  },
+
+  recumbent: {
+    eq: 'recumbent', name: 'Yotiq velotrenajorda mashq', cat: 'cardio', lvl: 1, kind: 'min', n: 12,
+    muscles: 'Son (oldi va orqasi), dumba va boldir mushaklari; yurak-qon tomir tizimi. Bel va tizzaga yuk juda kam.',
+    tip: 'Bel og‘rig‘i yoki ortiqcha vazn bo‘lsa — eng qulay kardio: orqangiz suyanchiqda.',
+    setup: [
+      'O‘rindiqqa o‘tirib, orqangizni suyanchiqqa to‘liq tekkizing. O‘rindiqni oldinga-orqaga suring (tagida dastak bor): pedal eng uzoqda turganda tizza sal bukik qolsin.',
+      'Oyoqlarni pedalga qo‘ying, tasma bo‘lsa — mahkamlang. Qo‘llar yon tutqichlarda yengil tursin.',
+      'Ekrandan qarshilik (resistance) ni 2–3 ga qo‘yib, START ni bosing.',
+    ],
+    how: [
+      'Orqa suyanchiqda, yelkalar bo‘sh, bo‘yin tekis.',
+      'Pedalni tekis aylantiring: daqiqasiga 60–80 aylanish (RPM).',
+      'Tizzalar oldinga qarab yursin (ichkariga yoki tashqariga emas).',
+      'Nafasingiz tezlashsin, lekin gaplasha olishingiz kerak. Charchasangiz — qarshilikni kamaytiring, ammo to‘xtamang.',
+      'Oxirida 2–3 daqiqa yengil aylantirib sovuting.',
+    ],
+    start: 'Boshlash: qarshilik 2–3, 10–15 daqiqa. Bu eng yengil kardio — dastlabki haftalarda asosiy mashq sifatida ham mos. Asta-sekin vaqtni 25–30 daqiqagacha oshiring.',
+    mistakes: [
+      'O‘rindiq juda yaqin (tizzalar ko‘kragingizga tegadi) yoki juda uzoq (to‘piq cho‘ziladi).',
+      'Qo‘llarni tutqichga qattiq siqib, yelkani ko‘tarib turish.',
+      'Qarshilikni juda past qo‘yib, pedalni bo‘sh aylantirib o‘tirish — kaloriya deyarli yonmaydi.',
+    ],
+  },
+  spin: {
+    eq: 'spinbike', name: 'Spin velosipedda mashq', cat: 'cardio', lvl: 2, kind: 'min', n: 12,
+    muscles: 'Son, dumba va boldir mushaklari; yurak-qon tomir tizimi. Turib minganda tana va qo‘llar ham ishlaydi.',
+    tip: 'Dastlab faqat o‘tirib minib ko‘ring; turib minish keyin, qarshilik yetarli bo‘lsa.',
+    setup: [
+      'O‘rindiq balandligi: velosiped yonida turing — o‘rindiq tepasi tos suyagingiz (belbog‘ chizig‘i) balandligida bo‘lsin. Minganda pedal eng pastda turganda tizza sal bukik bo‘lishi kerak.',
+      'O‘rindiqning oldinga-orqaga holati: pedallar gorizontal turganda tizza pedal o‘qining tepasida bo‘lsin. Rulni o‘rindiq bilan bir balandlikka yoki sal pastroqqa qo‘ying.',
+      'Oyoqni pedaldagi tasmaga mahkam kiriting. Qizil tugma (qarshilik) ni yengil buring: g‘ildirak oson aylansin.',
+    ],
+    how: [
+      'O‘tirganda: bel tekis, qo‘llar rulda yengil, yelkalar bo‘sh.',
+      'Pedalni doira bo‘ylab tekis aylantiring: daqiqasiga 80–100 aylanish (RPM).',
+      'Qarshilik tugmasini soat strelkasi bo‘yicha burasiz — og‘irlashadi. Tepalikka chiqayotgandek his qilsangiz, turib minishingiz mumkin.',
+      'Turib minganda: qo‘llar rulda, dumba o‘rindiqdan sal orqada, og‘irlik oyoqlarda. Qarshilik yetarli bo‘lsin, aks holda tizza zo‘riqadi.',
+      'To‘xtash uchun: qarshilikni sekin oshirib, tezlikni kamaytiring. Shoshilinch holatda qizil tugmani pastga bosing (tormoz).',
+    ],
+    start: 'Boshlash: o‘tirib, yengil qarshilik bilan 10–15 daqiqa. Interval: 60–90 soniya og‘ir qarshilik + 1–2 daqiqa yengil. Turib minishni 2–3 mashg‘ulotdan keyin sinab ko‘ring.',
+    mistakes: [
+      'G‘ildirak hali aylanib turganda oyoqni pedaldan birdan olish — pedal oyoqqa uradi (g‘ildirak to‘xtamaydi).',
+      'Qarshilik juda past: oyoq “uchib” ketadi, tizza zo‘riqadi.',
+      'O‘rindiq juda past yoki juda baland — tizza yoki belda og‘riq.',
+      'Rulga og‘irlik tashlab, yelka va bo‘yinni qotirish.',
+    ],
+  },
+  airbike: {
+    eq: 'airbike', name: 'Havo velotrenajorida mashq', cat: 'cardio', lvl: 2, kind: 'min', n: 8,
+    muscles: 'Butun tana: oyoq, dumba, qo‘l, yelka va tana mushaklari; yurak-qon tomir tizimi.',
+    tip: 'Qarshilikni tezlik belgilaydi: sekin aylantirsangiz yengil, tez bo‘lsa juda og‘ir. Yengil boshlang.',
+    setup: [
+      'O‘rindiq balandligi: pedal eng pastda turganda oyoq deyarli to‘g‘ri (tizza sal bukik) bo‘lsin.',
+      'Qo‘llarni ikkala harakatlanuvchi dastaga qo‘ying, oyoqlarni pedalga (tasma bo‘lsa, mahkamlab) qo‘ying.',
+      'Ekranda vaqt yoki interval rejimini tanlang (yoki shunchaki START). Qarshilik tugmasi yo‘q — yuklamani tezlik bilan o‘zingiz boshqarasiz.',
+    ],
+    how: [
+      'Oyoqlar pedalni aylantiradi, qo‘llar dastalarni navbat bilan itarib-tortadi — hammasi bir vaqtda.',
+      'Bel tekis, yelkalar bo‘sh, ko‘z oldinga.',
+      'Avval 2–3 daqiqa juda yengil aylantiring (parrak sekin aylansin).',
+      'Interval: 20 soniya tez (kuchning taxminan 80% i) + 100 soniya juda yengil. Tez bosqichda ham texnika buzilmasin.',
+      'Tugagach 2–3 daqiqa yengil aylantirib sovuting, keyin to‘xtang.',
+    ],
+    start: 'Boshlash: jami 5–8 daqiqa: 2 daqiqa yengil + 4–5 marta (15–20 soniya tez + 100 soniya yengil). Bu juda zo‘riqtiradi — qisqa va oson boshlang.',
+    mistakes: [
+      'Birinchi daqiqadanoq butun kuchni sarflash — 1–2 daqiqada charchaysiz.',
+      'Qo‘llarni qotirib, faqat oyoq bilan aylantirish.',
+      'Tizzalarni ichkariga burib, oyoqni “qaychi” qilish.',
+      'Nafas qisilsa ham davom etish.',
+    ],
+  },
+  skierg: {
+    eq: 'skierg', name: 'Chang‘i trenajorida mashq', cat: 'cardio', lvl: 2, kind: 'min', n: 6,
+    muscles: 'Orqa (keng mushak), qorin, son va dumba mushaklari, qo‘l va yelka; yurak-qon tomir tizimi.',
+    tip: 'Faqat qo‘l bilan tortmang: tizzani bukib, tanani oldinga egib, butun tana bilan torting.',
+    setup: [
+      'Tutqichlarni ushlang va ustundan taxminan 1 qadam orqada turing; oyoqlar yelka kengligida.',
+      'Damper (g‘ildirak yonidagi dastak) ni 3–5 ga qo‘ying — boshlovchi uchun yetarli; 10 ga qo‘ymang.',
+      'Arqonlar tarang tursin, lekin sizni tortib turmasin. Ekranda START ni bosing yoki shunchaki torting.',
+    ],
+    how: [
+      '1) Boshlanish: tik turing, qo‘llar boshingiz oldida tepada, tutqichlar yuz balandligidan sal yuqorida.',
+      '2) Tortish: qo‘llarni deyarli to‘g‘ri tutib pastga torting, shu bilan birga tizzalarni bukib, dumbani orqaga surib, tanani oldinga egasiz (tos bo‘g‘imidan egiling, beldan emas).',
+      '3) Tutqichlar son yoniga yetganda tana oldinga bukilgan, qorin tarang bo‘ladi.',
+      '4) Qaytish: avval qo‘llar yuqoriga ko‘tariladi, keyin tana va oyoqlar to‘g‘rilanib boshlang‘ich holatga qaytasiz — tortishdan sekinroq.',
+      'Ritm: tortish — 1 soniya, qaytish — 2 soniya, daqiqasiga 25–30 tortish.',
+    ],
+    start: 'Boshlash: 2–3 daqiqa yengil tortish (damper 3), keyin dam; jami 5–8 daqiqa. Avval faqat qo‘l va tana bilan, keyin oyoqlarni qo‘shing. Birinchi marta trenerga ko‘rsating.',
+    mistakes: [
+      'Faqat qo‘l bilan tortish — yelka tez charchaydi.',
+      'Beldan bukilish (dumaloq orqa) — tos bo‘g‘imidan egilish kerak.',
+      'Damperni 8–10 ga qo‘yib, bir-ikki tortishdan keyin charchash.',
+      'Tutqichni tanadan uzoqda silkitish.',
+    ],
+  },
+  jumprope: {
+    eq: 'rope', name: 'Sakrama arqon', cat: 'cardio', lvl: 3, kind: 'min', n: 5,
+    muscles: 'Boldir, son, dumba va yelka mushaklari; yurak-qon tomir tizimi, muvozanat.',
+    tip: 'Zarbali mashq: vazningiz ko‘p bo‘lsa yoki tizza/belingiz og‘risa, avval yengilroq mashqlardan (joyida yurish, yoyilish) boshlang.',
+    setup: [
+      'Arqon uzunligi: o‘rtasiga bir oyog‘ingiz bilan turing — dastalar qo‘ltiq ostiga yetsin. Uzun bo‘lsa, dastadagi tugundan qisqartiring.',
+      'Gilam yoki yumshoq pol tanlang (qattiq beton emas); poyabzal yumshoq tagli bo‘lsin.',
+      'Atrofda 2–3 metr bo‘sh joy bo‘lsin, tepada lampa yoki shift past emasligini tekshiring.',
+    ],
+    how: [
+      'Tik turing, tirsaklar tana yonida, dastalarni belingiz yonida ushlang.',
+      'Arqonni qo‘l bilaklari bilan aylantiring (yelka bilan emas).',
+      'Arqon oyog‘ingiz ostidan o‘tayotganda 2–3 sm sakrang; oyoq uchida yumshoq tushing, tizzalar sal bukik.',
+      'Daqiqasiga 80–120 sakrash; boshlovchi 20–30 soniya sakrab, 30–60 soniya dam oladi.',
+      'Arqon ilashib qolsa — to‘xtab, qaytadan boshlang: bu normal.',
+    ],
+    start: 'Boshlash: 20 soniya sakrash + 40 soniya dam, 5–6 marta. Dastlabki mashg‘ulotlarda arqonsiz, faqat qo‘l harakatini taqlid qilib sakrab ko‘ring. Vazningiz ko‘p bo‘lsa, bu mashqni keyinroqqa qoldiring.',
+    mistakes: [
+      'Juda baland sakrash — 2–3 sm yetarli.',
+      'Arqonni yelka bilan aylantirish — bilak bilan aylantiring.',
+      'Tovon bilan qattiq tushish (tizza va belga zarba).',
+      'Qattiq pol va yumshoq tagli bo‘lmagan poyabzal.',
+    ],
+  },
+  stepup: {
+    eq: 'step', name: 'Platformaga chiqish-tushish (step)', cat: 'cardio', lvl: 1, kind: 'min', n: 6,
+    muscles: 'Son oldi, dumba va boldir mushaklari; yurak-qon tomir tizimi.',
+    tip: 'Butun oyoq kafti platformada bo‘lsin, tizza oyoq uchidan oldinga o‘tib ketmasin.',
+    setup: [
+      'Platforma balandligi: boshlovchi uchun 10–15 sm (1 ko‘targich), keyin 20 sm gacha. Oyog‘ingiz platformada turganda tizza 90° dan ko‘p bukilmasin.',
+      'Platformani tekis, sirpanmaydigan polga, devor va ko‘zgudan uzoqroq qo‘ying (orqaga tushish uchun joy qoldiring).',
+      'Ko‘targichlar mahkam o‘tirganini tekshiring.',
+    ],
+    how: [
+      'Platformaga qarab turing, tik, qo‘llar tirsakdan bukilgan.',
+      '1) O‘ng oyoq bilan chiqing — butun kafti platformada.',
+      '2) Chap oyoq bilan chiqing, tepada tik turing.',
+      '3) O‘ng oyoq bilan orqaga tushing, 4) chap oyoq bilan tushing. Keyingi safar chap oyoqdan boshlang.',
+      'Ritm: har qadam taxminan 1 soniya. Qo‘llar tabiiy silkinadi; tushganda oyoq uchi bilan yumshoq tushing.',
+    ],
+    start: 'Boshlash: past platforma (10–15 sm), sekin tempo, jami 6–8 daqiqa. Qaysi oyoqdan boshlashni har 1–2 daqiqada almashtiring.',
+    mistakes: [
+      'Faqat oyoq uchini platformaga qo‘yish — tovon havoda qoladi.',
+      'Tizzalarni ichkariga burib chiqish.',
+      'Orqaga qarab tushmasdan, balandlikdan sakrab tushish.',
+      'Platformaning chetiga juda yaqin turish — tushishda sirpanish.',
+    ],
+  },
+  battle: {
+    eq: 'ropes', name: 'Jangovar arqonlarni silkitish', cat: 'cardio', lvl: 3, kind: 'min', n: 5,
+    muscles: 'Yelka, qo‘l, ko‘krak va orqa mushaklari, qorin va oyoqlar; kuchli kardio.',
+    tip: 'Kichik va tez harakatlar — to‘lqin arqonning oxirigacha yetib borsin. Tizzalar bukik, bel tekis.',
+    setup: [
+      'Arqonning o‘rtasi ustun yoki halqaga mahkam bog‘langanini tekshiring; ikki uchini ushlang.',
+      'Yelka kengligidan sal kengroq turing, tizzalar bukik, tana oldinga sal egilgan (sportcha holat).',
+      'Arqon sal bo‘sh (tarang emas) bo‘lsin: ustundan 3–4 qadam uzoqda turing.',
+    ],
+    how: [
+      'Qo‘llarni navbatma-navbat tepaga-pastga silkiting — arqonda to‘lqin paydo bo‘ladi.',
+      'Harakat yelka va tirsakdan, kuch tana va oyoqdan: tizzalar ritm bilan salgina bukilib-yozilsin.',
+      'To‘lqin ustungacha yetadigan tezlikni tanlang; qiyin bo‘lsa — kichikroq to‘lqin qiling.',
+      'Nafasni ushlamang; 15–30 soniya ishlab, 30–60 soniya dam oling.',
+      'Bel tekis, qorin tarang, ko‘z oldinga.',
+    ],
+    start: 'Boshlash: 15 soniya silkitish + 45 soniya dam, 5–6 marta. Yelkangiz charchasa — to‘xtab dam oling; yelkada og‘riq sezsangiz, mashqni qoldiring.',
+    mistakes: [
+      'Belni dumaloqlab egilib turish.',
+      'Faqat qo‘l bilan silkitish — oyoq va tana ishtirok etmaydi.',
+      'Juda og‘ir yoki juda qisqa arqon tanlash.',
+      'Yelkani quloqqa ko‘tarib, bo‘yinni qotirish.',
+    ],
+  },
+  march: {
+    eq: 'mat', name: 'Joyida yurish, tizzani ko‘tarib', cat: 'cardio', lvl: 1, kind: 'min', n: 5,
+    muscles: 'Son oldi, qorin va dumba mushaklari; yurak-qon tomir tizimi.',
+    tip: 'Zarbasiz kardio — hamma uchun mos, qizish uchun ham juda yaxshi.',
+    setup: [
+      'Gilamda yoki tekis polda, atrofi bo‘sh joyda turing.',
+      'Tekis tagli poyabzal kiying; oyoqlar yelka kengligida.',
+    ],
+    how: [
+      'Tik turing, qorin tortilgan, yelkalar bo‘sh.',
+      'Navbat bilan tizzani bel balandligigacha ko‘taring (boshlovchi uchun pastroq ham mumkin).',
+      'Qarama-qarshi qo‘l oldinga silkinadi (o‘ng tizza — chap qo‘l).',
+      'Oyoq uchi bilan yumshoq tushing, tana tik qolsin.',
+      'Tezlikni oshirsangiz, tez yurish yoki yengil yugurishga aylanadi.',
+    ],
+    start: 'Boshlash: 1 daqiqa sekin + 30 soniya tez, jami 5 daqiqa. Qizish uchun yoki trenajor band bo‘lganda kardio o‘rniga ham mos.',
+    mistakes: [
+      'Orqaga engashib tizzani ko‘tarish.',
+      'Tovon bilan qattiq tushish.',
+      'Nafasni ushlab turish.',
+    ],
+  },
+  stepjack: {
+    eq: 'mat', name: 'Yengil yoyilish (step jack)', cat: 'cardio', lvl: 1, kind: 'min', n: 5,
+    muscles: 'Oyoq, dumba va yelka mushaklari; yurak-qon tomir tizimi.',
+    tip: 'Sakramasdan, qadam bilan: tizza va belga yengil — boshlovchi uchun juda mos.',
+    setup: [
+      'Gilamda tik turing, oyoqlar birga, qo‘llar yon tomonda.',
+      'Atrofingiz bo‘sh bo‘lsin.',
+    ],
+    how: [
+      '1) O‘ng oyoq bilan yonga qadam tashlang, qo‘llarni yon tomondan tepaga ko‘taring.',
+      '2) Chap oyoqni ham yonga qo‘ying — oyoqlar keng, qo‘llar tepada.',
+      '3) O‘ng oyoqni qaytaring, qo‘llarni tushira boshlang.',
+      '4) Chap oyoqni qaytaring, qo‘llar pastda. Keyingi safar chap oyoqdan boshlang.',
+      'Ritm tekis, nafas erkin; xohlasangiz tezlikni oshiring.',
+    ],
+    start: 'Boshlash: 30 soniya mashq + 30 soniya dam, 5–6 marta. Qiyinlashtirish uchun tezlikni oshiring yoki sakrab bajariladigan to‘liq yoyilishga (jumping jack) o‘ting.',
+    mistakes: [
+      'Qo‘llarni yelkadan past qoldirish — tepaga to‘liq cho‘zing.',
+      'Tizzalarni qulflab, qotib turish — sal bukik tuting.',
+      'Qadamni juda keng tashlash.',
     ],
   },
 
@@ -894,13 +1134,13 @@ const EX = {
 // Haftalik reja: A/B — kuch (butun tana), C/D/W — kardio seanslari. min — daqiqa (daraja bo‘yicha), session — taymer seansi.
 const PLAN = {
   A: [
-    { ex: 'tread_walk', min: 5, tip: 'Qizish: yengil tezlikda yuring.' },
+    { ex: 'tread_walk', min: 5, warm: true, tip: 'Qizish: yengil tezlikda yuring.' },
     { ex: 'legpress' }, { ex: 'chestpress' }, { ex: 'latpull' }, { ex: 'shpress' }, { ex: 'plankmat' },
     { ex: 'tread_incline', min: [10, 12, 14, 15], tip: 'Yog‘ yoqish: qiyalik 2–4%, tutqichdan ushlamang.' },
     { ex: 'st_quad' }, { ex: 'st_ham' },
   ],
   B: [
-    { ex: 'velo', min: 5, tip: 'Qizish: qarshilik 3, yengil aylantiring.' },
+    { ex: 'velo', min: 5, warm: true, tip: 'Qizish: qarshilik 3, yengil aylantiring.' },
     { ex: 'goblet' }, { ex: 'seatrow' }, { ex: 'pecdeck' }, { ex: 'legcurl' }, { ex: 'tripush' }, { ex: 'abmach' },
     { ex: 'elliptical', min: [10, 12, 14, 15], tip: 'Yog‘ yoqish: qarshilik 4–5.' },
     { ex: 'st_chest' }, { ex: 'st_child' },
@@ -910,11 +1150,33 @@ const PLAN = {
   W: [{ session: 'treadinc' }, { ex: 'st_quad' }, { ex: 'st_ham' }],
 };
 
+// Bir trenajorli seans yasovchi: tayyorlanish → qizish → (ish + dam) × n → sovutish.
+// n, secs va dam davomiyligi daraja (0..3) bo‘yicha massiv bo‘lishi mumkin. work(l, i) → [nom, maslahat].
+function pickL(v, l) { return Array.isArray(v) ? v[l] : v; }
+function machine(o) {
+  return {
+    name: o.name, main: o.ex, ex: o.ex, eqLabel: o.eqLabel, note: o.note,
+    steps: l => {
+      const n = pickL(o.n, l), unit = o.unit || 'Interval', s = [
+        { kind: 'ready', name: o.ready[0], tip: o.ready[1], secs: 10, scene: o.ex },
+        { kind: 'warm', phase: 'QIZISH', name: o.warm[0], tip: o.warm[1], secs: pickL(o.warm[2], l), scene: o.warm[3] || o.ex },
+      ];
+      for (let i = 1; i <= n; i++) {
+        const w = o.work(l, i, n);
+        s.push({ kind: 'work', phase: o.phase, name: w[0], tip: w[1], secs: pickL(o.secs, l), meta: `${unit} ${i}/${n}`, scene: o.scene || o.ex });
+        if (o.rest && i < n) s.push({ kind: 'rest', phase: 'DAM OLING', name: o.rest[0], tip: o.rest[1], secs: pickL(o.rest[2], l), meta: `${unit} ${i}/${n}`, scene: o.rest[3] || o.ex });
+      }
+      s.push({ kind: 'cool', phase: 'SOVUTISH', name: o.cool[0], tip: o.cool[1], secs: pickL(o.cool[2], l), scene: o.cool[3] || o.ex });
+      return s;
+    },
+  };
+}
+
 // Kardio seanslari: taymer bosqichma-bosqich yo‘l ko‘rsatadi, har bosqichda trenajor animatsiyasi chiqadi.
 // l — daraja (0..3). kind: warm/work/rest/cool; phase — ekrandagi sarlavha; scene — animatsiya.
 const SESSIONS = {
   treadint: {
-    name: 'Yo‘lak: interval yurish', main: 'tread_walk', eqLabel: 'Yugurish yo‘lagi (Treadmill)', note: 'Tez va sekin yurishni almashtirish',
+    name: 'Yo‘lak: interval yurish', main: 'tread_walk', ex: 'tread_walk', eqLabel: 'Yugurish yo‘lagi (Treadmill)', note: 'Tez va sekin yurishni almashtirish',
     steps: l => {
       const n = [6, 6, 7, 8][l], fast = [60, 75, 90, 120][l], slow = [120, 105, 90, 90][l], v = [6, 6.5, 7, 7.5][l];
       const run = l >= 2, sc = run ? 'tread_run' : 'tread_walk';
@@ -931,7 +1193,7 @@ const SESSIONS = {
     },
   },
   treadinc: {
-    name: 'Yo‘lak: qiyalikda yurish', main: 'tread_incline', eqLabel: 'Yugurish yo‘lagi (Treadmill)', note: 'Yog‘ yoqish uchun eng yaxshi tanlov',
+    name: 'Yo‘lak: qiyalikda yurish', main: 'tread_incline', ex: 'tread_incline', eqLabel: 'Yugurish yo‘lagi (Treadmill)', note: 'Yog‘ yoqish uchun eng yaxshi tanlov',
     steps: l => {
       const inc = [[2, 3, 4, 3], [3, 4, 5, 4], [4, 5, 6, 5], [5, 6, 8, 6]][l];
       const s = [
@@ -958,14 +1220,176 @@ const SESSIONS = {
       ];
     },
   },
+  gentle: {
+    name: 'Yengil kardio: yotiq velo + ellips + yurish', main: 'recumbent', eqLabel: 'Yotiq velotrenajor, ellips va yo‘lak', note: 'Tizza va belga yengil — boshlovchi uchun qulay',
+    steps: l => {
+      const m = [6, 8, 10, 10][l], w = [4, 5, 6, 6][l];
+      return [
+        { kind: 'ready', name: 'Yotiq velotrenajorga o‘ting', tip: 'Orqangizni suyanchiqqa tekkizing, o‘rindiqni sozlang', secs: 10, scene: 'recumbent' },
+        { kind: 'work', phase: 'YOTIQ VELO', name: 'Yotiq velotrenajor', tip: 'Qarshilik 3, daqiqasiga 60–80 aylanish', secs: m * 60, meta: '1/3', scene: 'recumbent' },
+        { kind: 'rest', phase: 'O‘TISH', name: 'Ellips trenajorga o‘ting', tip: 'Suv iching, qarshilikni 3 ga qo‘ying', secs: 45, scene: 'elliptical' },
+        { kind: 'work', phase: 'ELLIPS', name: 'Ellips trenajor', tip: 'Tik turing, qo‘llar tutqichlarni itarib-tortsin', secs: m * 60, meta: '2/3', scene: 'elliptical' },
+        { kind: 'rest', phase: 'O‘TISH', name: 'Yo‘lakka o‘ting', tip: 'Shnurni qistiring, tezlikni 4,5 km/soat ga qo‘ying', secs: 45, scene: 'tread_walk' },
+        { kind: 'work', phase: 'YURISH', name: 'Tez yurish — 5 km/soat', tip: 'Qiyalik 0–2%. Tutqichdan ushlamang', secs: w * 60, meta: '3/3', scene: 'tread_walk' },
+        { kind: 'cool', phase: 'SOVUTISH', name: 'Sekin yurish — 4 km/soat', tip: 'Nafas bosilguncha yuring, keyin STOP bosing', secs: 150, scene: 'tread_walk' },
+      ];
+    },
+  },
+  floor: {
+    name: 'Gilam kardiosi: trenajorsiz', main: 'march', eqLabel: 'Gilam yoki bo‘sh joy (trenajor kerak emas)', note: 'Trenajorlar band bo‘lsa ham bajarasiz',
+    steps: l => {
+      const n = [3, 3, 4, 4][l], rope = l >= 2;
+      const s = [
+        { kind: 'ready', name: 'Gilamga chiqing', tip: 'Atrofda bo‘sh joy bo‘lsin, suv shishasi yaqinda tursin', secs: 10, scene: 'march' },
+        { kind: 'warm', phase: 'QIZISH', name: 'Sekin joyida yurish', tip: 'Qo‘llar silkinsin, yelkalarni aylantiring', secs: 120, scene: 'march' },
+      ];
+      for (let i = 1; i <= n; i++) {
+        const meta = `Aylana ${i}/${n}`;
+        s.push({ kind: 'work', phase: 'TIZZANI KO‘TARING', name: 'Joyida yurish — tizza baland', tip: 'Tizza bel balandligida, qarama-qarshi qo‘l silkinsin', secs: 45, meta, scene: 'march' });
+        s.push({ kind: 'work', phase: 'YOYILING', name: 'Yengil yoyilish (step jack)', tip: 'Yonga qadam tashlab, qo‘llarni tepaga ko‘taring', secs: 45, meta, scene: 'stepjack' });
+        if (rope) s.push({ kind: 'work', phase: 'SAKRANG', name: 'Sakrama arqon (arqonsiz ham bo‘ladi)', tip: '2–3 sm sakrang, bilak bilan aylantiring', secs: 30, meta, scene: 'jumprope' });
+        if (i < n) s.push({ kind: 'rest', phase: 'DAM OLING', name: 'Dam oling', tip: 'Yurib nafasni tiklang, suv iching', secs: 45, meta, scene: 'march' });
+      }
+      s.push({ kind: 'cool', phase: 'SOVUTISH', name: 'Sekin yurish', tip: 'Nafas bosilguncha yuring, boldir va sonni cho‘zing', secs: 120, scene: 'march' });
+      return s;
+    },
+  },
+  treadrun: machine({
+    ex: 'tread_run', name: 'Yo‘lak: yugur–yur', eqLabel: 'Yugurish yo‘lagi (Treadmill)', note: 'Yengil yugurish va yurishni almashtirish',
+    ready: ['Yo‘lakka chiqing', 'Shnurni kiyimingizga qistiring, yon taxtalarda turing'],
+    warm: ['Tez yurish — 5 km/soat', 'Qiyalik 0%. Oxirgi daqiqada tezlikni 6 km/soat gacha oshiring', 300, 'tread_walk'],
+    n: [5, 6, 7, 8], secs: [60, 60, 75, 90], phase: 'YUGURING',
+    work: l => [`Yengil yugurish — ${['7', '7,5', '8', '8,5'][l]} km/soat`, 'Qadamlar kichik va yumshoq, qo‘llar 90° bukik. Gaplasha olishingiz kerak'],
+    rest: ['Yurish — 4,5 km/soat', 'Tezlikni kamaytiring, nafasni tiklang. To‘xtab qolmang', [120, 105, 90, 90], 'tread_walk'],
+    cool: ['Sekin yurish — 4 km/soat', 'Nafas bosilguncha yuring, keyin STOP bosing', 240, 'tread_walk'],
+  }),
+  ell: machine({
+    ex: 'elliptical', name: 'Ellips trenajor: tempo almashtirish', eqLabel: 'Ellips trenajor (orbitrek)', note: 'Tizzaga zarbasiz, butun tana ishlaydi',
+    ready: ['Ellips trenajorga chiqing', 'Tutqichlardan ushlab chiqing, tovonlar pedalga bosilsin'],
+    warm: ['Yengil tempo — qarshilik 3', 'Tik turing, qo‘llar tutqichlarni itarib-tortsin', 240],
+    n: [3, 3, 4, 4], secs: [120, 150, 150, 180], phase: 'KUCHLI TEMPO',
+    work: l => [`Qarshilik ${['5', '5', '6', '6'][l]} — tezroq aylantiring`, 'Nafas tezlashsin, lekin gaplasha olasiz. Tutqichga osilmang'],
+    rest: ['Yengil — qarshilik 3', 'Temponi sekinlashtiring, nafasni tiklang', 90],
+    cool: ['Sekin aylantirish — qarshilik 2', 'Temponi asta kamaytiring, keyin to‘xtating', 180],
+  }),
+  velo: machine({
+    ex: 'velo', name: 'Velotrenajor: interval', eqLabel: 'Velotrenajor', note: 'Tez va yengil aylantirishni almashtirish',
+    ready: ['Velotrenajorga o‘ting', 'O‘rindiq balandligini sozlang: pedal pastda — tizza sal bukik'],
+    warm: ['Yengil aylantirish — qarshilik 3', 'Daqiqasiga 60–70 aylanish (RPM)', 240],
+    n: [5, 6, 7, 8], secs: [45, 60, 60, 75], phase: 'TEZ AYLANTIRING',
+    work: l => [`Qarshilik ${['5', '6', '6', '7'][l]} — tez aylantiring`, 'Daqiqasiga 80–90 aylanish. Rulga og‘irlik tashlamang'],
+    rest: ['Yengil aylantirish — qarshilik 3', 'Nafasni tiklang, 60 RPM', [120, 120, 105, 90]],
+    cool: ['Sekin aylantirish — qarshilik 2', 'Nafas bosilguncha, keyin to‘xtating', 180],
+  }),
+  recumbent: machine({
+    ex: 'recumbent', unit: 'Blok', name: 'Yotiq velo: tekis tempo', eqLabel: 'Yotiq velotrenajor', note: 'Bel va tizzaga eng yengil; uzoq vaqt mashq qilish uchun',
+    ready: ['Yotiq velotrenajorga o‘ting', 'Orqangizni suyanchiqqa tekkizing, o‘rindiqni sozlang'],
+    warm: ['Yengil aylantirish — qarshilik 2', 'Daqiqasiga 60 aylanish, nafas tinch', 180],
+    n: [2, 3, 4, 5], secs: 300, phase: 'TEKIS TEMPO',
+    work: (l, i) => [`Tekis tempo — qarshilik ${[3, 3, 4, 4][l] + (i % 2 === 0 ? 1 : 0)}`, 'Daqiqasiga 60–80 aylanish; gaplasha olasiz. Orqa suyanchiqda'],
+    cool: ['Sekin aylantirish — qarshilik 2', 'Nafas bosilguncha, keyin to‘xtating', 180],
+  }),
+  spin: machine({
+    ex: 'spin', name: 'Spin: tepaliklar', eqLabel: 'Spin velosiped (sayk-bayk)', note: 'Tepalikka chiqish va yengil aylantirish',
+    ready: ['Spin velosipedga o‘ting', 'O‘rindiq tos suyagi balandligida; oyoqni tasmaga mahkam kiriting'],
+    warm: ['Yengil aylantirish', 'Qarshilik tugmasi deyarli bo‘sh; 80–90 RPM, bel tekis', 240],
+    n: [4, 5, 5, 6], secs: [90, 90, 120, 120], phase: 'TEPALIK',
+    work: (l, i) => [`Tepalik ${i} — qarshilikni oshiring`, 'Qizil tugmani soat strelkasi bo‘yicha burang, 60–70 RPM. Turib minish — faqat qarshilik yetarli bo‘lsa'],
+    rest: ['Yengil aylantirish', 'Qarshilikni kamaytiring, 80–90 RPM, nafasni tiklang', 90],
+    cool: ['Sekin aylantirish', 'Qarshilikni deyarli bo‘shating; nafas bosilgach to‘xtang', 180],
+  }),
+  air: machine({
+    ex: 'airbike', name: 'Havo velo: qisqa va kuchli', eqLabel: 'Havo velotrenajori (Air Bike)', note: 'Qisqa kuchli urinishlar, uzun dam',
+    ready: ['Havo velotrenajoriga o‘ting', 'O‘rindiqni sozlang; qo‘llar dastalarda, oyoqlar pedalda'],
+    warm: ['Juda yengil aylantirish', 'Parrak sekin aylansin; oyoq va qo‘llar birga ishlasin', 180],
+    n: [4, 5, 6, 7], secs: [15, 20, 20, 25], phase: 'KUCHLI!',
+    work: () => ['Tez aylantiring!', 'Kuchingizning taxminan 80% i bilan, oyoq va qo‘llar birga. Texnika buzilmasin'],
+    rest: ['Juda yengil aylantirish', 'Nafasni tiklang; to‘xtab qolmang, sekin aylantiring', [105, 100, 100, 95]],
+    cool: ['Sekin aylantirish', 'Nafas bosilguncha yengil aylantiring', 180],
+  }),
+  rower: machine({
+    ex: 'rower', name: 'Eshkak: interval', eqLabel: 'Eshkak trenajori (Rowing)', note: 'Oyoq → tana → qo‘l, ritm bilan',
+    ready: ['Eshkak trenajoriga o‘ting', 'Oyoqlarni tasmaga mahkamlang, damperni 3–4 ga qo‘ying'],
+    warm: ['Yengil eshkak', 'Avval faqat oyoq, keyin tana, so‘ng qo‘llar; daqiqasiga 16–18 zarba', 240],
+    n: [4, 5, 5, 6], secs: [60, 60, 90, 90], phase: 'ESHKAK',
+    work: () => ['Kuchliroq eshkak — daqiqasiga 22–24 zarba', 'Oyoq → tana → qo‘l. Qaytishda avval qo‘llar, keyin tana'],
+    rest: ['Sekin eshkak', 'Daqiqasiga 16–18 zarba, nafasni tiklang', 90],
+    cool: ['Yengil eshkak', 'Nafas bosilguncha sekin eshkak eshing', 180],
+  }),
+  ski: machine({
+    ex: 'skierg', name: 'Chang‘i trenajori: interval', eqLabel: 'Chang‘i trenajori (SkiErg)', note: 'Tanani bukib, arqonlarni tepadan tortish',
+    ready: ['Chang‘i trenajoriga turing', 'Damperni 3–4 ga qo‘ying; ustundan bir qadam orqada turing'],
+    warm: ['Yengil tortish', 'Avval faqat qo‘l va tana bilan, keyin oyoqni qo‘shing', 180],
+    n: [4, 5, 6, 6], secs: [30, 40, 45, 60], phase: 'TORTING',
+    work: () => ['Kuchli tortish — daqiqasiga 28–32', 'Tizzani bukib, tanani oldinga egib torting. Faqat qo‘l bilan emas'],
+    rest: ['Yengil tortish', 'Sekin, nafasni tiklang', 90],
+    cool: ['Sekin tortish', 'Nafas bosilguncha yengil torting', 150],
+  }),
+  stairs: machine({
+    ex: 'stairs', name: 'Zinapoya: bosqichma-bosqich', eqLabel: 'Zinapoya trenajori (Stepper)', note: 'Oyoq va dumba uchun',
+    ready: ['Zinapoya trenajoriga chiqing', 'Tutqichni muvozanat uchun ushlang; past darajadan boshlang'],
+    warm: ['Yengil chiqish — daraja 2–3', 'Qadamlar bir tekis, nafas tinch', 180],
+    n: [3, 3, 4, 4], secs: [120, 150, 150, 180], phase: 'CHIQING',
+    work: l => [`Daraja ${['4', '4', '5', '5'][l]} — tekis chiqing`, 'Butun oyoq tagi zinada; tutqichga osilmang, tana tik'],
+    rest: ['Sekinroq — daraja 2', 'Nafasni tiklang, tutqichga yengil tegib turing', 60],
+    cool: ['Sekin chiqish — daraja 1–2', 'Nafas bosilguncha sekin', 150],
+  }),
+  rope: machine({
+    ex: 'jumprope', name: 'Sakrama arqon: qisqa sakrash', eqLabel: 'Sakrama arqon (gilam yoki yumshoq pol)', note: 'Qisqa sakrash va dam; zarbali mashq',
+    ready: ['Arqonni tayyorlang', 'Dastalar qo‘ltiq ostiga yetsin; gilamda turing, atrofda joy bo‘lsin'],
+    warm: ['Joyida yurish va yengil sakrash', 'Arqonsiz: tizzani ko‘tarib yuring, bilaklarni aylantiring', 150, 'march'],
+    n: [6, 8, 10, 12], secs: [20, 25, 30, 30], phase: 'SAKRANG',
+    work: () => ['Sakrama arqon', '2–3 sm sakrang, bilak bilan aylantiring, oyoq uchida yumshoq tushing'],
+    rest: ['Dam oling', 'Yurib nafasni tiklang, suv iching', [40, 35, 30, 30], 'march'],
+    cool: ['Sekin yurish va cho‘zilish', 'Joyida yuring, boldirni cho‘zing', 150, 'march'],
+  }),
+  stepup: machine({
+    ex: 'stepup', name: 'Step: chiqish-tushish', eqLabel: 'Step platforma (10–20 sm)', note: 'Zarbasiz, oyoq va dumba uchun',
+    ready: ['Platformaga qarab turing', 'Platforma mustahkam turganini tekshiring, atrofda joy bo‘lsin'],
+    warm: ['Joyida yurish', 'Tizzani ko‘tarib, yengil yuring', 120, 'march'],
+    n: [3, 4, 4, 5], secs: [120, 150, 180, 180], phase: 'CHIQING',
+    work: (l, i) => [`Chiqish-tushish — ${i % 2 ? 'o‘ng' : 'chap'} oyoqdan boshlang`, 'Ikki oyoq bilan chiqing, ikki oyoq bilan tushing. Butun kaft platformada'],
+    rest: ['Dam oling', 'Yurib nafasni tiklang', 60, 'march'],
+    cool: ['Sekin yurish', 'Boldir va sonni yengil cho‘zing', 120, 'march'],
+  }),
+  battle: machine({
+    ex: 'battle', name: 'Jangovar arqonlar: qisqa to‘lqinlar', eqLabel: 'Jangovar arqonlar (Battle Ropes)', note: 'Yelka, qo‘l va tana uchun kuchli kardio',
+    ready: ['Arqonlarni ushlang', 'Sportcha holat: tizzalar bukik, bel tekis; arqon sal bo‘sh bo‘lsin'],
+    warm: ['Joyida yengil harakat', 'Yelkalarni aylantiring, joyida yuring', 150, 'march'],
+    n: [5, 6, 8, 8], secs: [15, 20, 20, 30], phase: 'SILKITING',
+    work: () => ['Navbatma-navbat to‘lqin', 'Kichik va tez harakat; tizzalar ritm bilan salgina bukilsin'],
+    rest: ['Dam oling', 'Yelkalarni silkib, nafasni tiklang', [45, 40, 40, 30]],
+    cool: ['Sekin yurish', 'Yelka va qo‘llarni yengil cho‘zing', 150, 'march'],
+  }),
+  march: machine({
+    ex: 'march', name: 'Joyida yurish (tizzani ko‘tarib)', eqLabel: 'Gilam yoki bo‘sh joy (trenajor kerak emas)', note: 'Zarbasiz, qizish uchun ham mos',
+    ready: ['Gilamga chiqing', 'Oyoqlar yelka kengligida, tik turing'],
+    warm: ['Sekin joyida yurish', 'Tizzani sal ko‘taring, qo‘llar erkin silkinsin', 90],
+    n: [5, 6, 7, 8], secs: 60, phase: 'TIZZANI KO‘TARING',
+    work: () => ['Tizzani baland ko‘tarib yuring', 'Tizza bel balandligiga yaqin, qarama-qarshi qo‘l silkinsin, qorin tarang'],
+    rest: ['Sekinroq yuring', 'Nafasni tiklang, tezlikni kamaytiring', 30],
+    cool: ['Sekin yurish', 'Nafas bosilguncha yuring', 120],
+  }),
+  stepjack: machine({
+    ex: 'stepjack', name: 'Yengil yoyilish (step jack)', eqLabel: 'Gilam yoki bo‘sh joy (trenajor kerak emas)', note: 'Sakramasdan, qadam bilan: tizzaga yengil',
+    ready: ['Gilamga chiqing', 'Oyoqlar birga, qo‘llar yon tomonda'],
+    warm: ['Sekin joyida yurish', 'Qo‘llarni yengil silkitib yuring', 90, 'march'],
+    n: [6, 8, 10, 12], secs: [30, 40, 40, 45], phase: 'YOYILING',
+    work: () => ['Yengil yoyilish — qadam bilan', 'Yonga qadam, qo‘llar tepaga; qaytish. Tezlikni o‘zingiz tanlang'],
+    rest: ['Yurib dam oling', 'Nafasni tiklang', 30, 'march'],
+    cool: ['Sekin yurish', 'Qo‘llarni tushirib, nafas bosilguncha yuring', 120, 'march'],
+  }),
 };
+
+// Har bir kardio mashq o‘z taymer seansiga ega: EX[id].run — seans kaliti. ex yo‘q seanslar — aralash (bir necha trenajor).
+Object.entries(SESSIONS).forEach(([k, v]) => { if (v.ex) EX[v.ex].run = k; });
 
 // Zalga birinchi marta kelgan odam uchun qisqa qo‘llanma
 const FIRST_TIME = [
   ['👟', 'Nima olib borish kerak', 'Tagi tekis sport poyabzali, qulay kiyim, kichik sochiq, suv shishasi va shkafcha uchun qulf. Zalda sochiq bilan o‘zingizni va trenajorni artasiz.'],
   ['🎯', 'Birinchi mashg‘ulot', '45–60 daqiqadan oshirmang. Mashinalardan boshlang — ular harakatni o‘rgatadi va xavfsizroq. Har mashqdan 1–2 yondashuv yetarli. Hamma o‘z mashg‘uloti bilan band, hech kim sizga qarab turmaydi.'],
   ['🙋', 'Trenerdan so‘rang', 'Birinchi kuni trener yoki ma’muriyatdan zalni ko‘rsatib, trenajorlarni tanishtirib berishini so‘rang — ko‘p zallarda bu bepul. So‘rashdan uyalmang, hamma birinchi marta kelgan.'],
-  ['🗺', 'Zal zonalari', 'Zal odatda bir necha zonaga bo‘lingan: 1) Kardio — yo‘laklar, velotrenajorlar, ellips va eshkak trenajori. 2) Kuch mashinalari — o‘tirib bajariladigan, og‘irligi pin bilan tanlanadigan trenajorlar: boshlovchi uchun eng xavfsizi. 3) Erkin og‘irliklar — gantellar tokchasi, skameykalar, Smit mashinasi. 4) Gilam zonasi — cho‘zilish va qorin mashqlari. Ilovada har bir trenajor ochilganda uning qaysi zonada ekani yozilgan.'],
+  ['🗺', 'Zal zonalari', 'Zal odatda bir necha zonaga bo‘lingan: 1) Kardio — yo‘laklar, velotrenajorlar (tik, yotiq, spin, havo), ellips, eshkak, chang‘i trenajori va zinapoya. 2) Kuch mashinalari — o‘tirib bajariladigan, og‘irligi pin bilan tanlanadigan trenajorlar: boshlovchi uchun eng xavfsizi. 3) Erkin og‘irliklar — gantellar tokchasi, skameykalar, Smit mashinasi. 4) Gilam zonasi — cho‘zilish va qorin mashqlari. 5) Funksional zona — step platforma, sakrama arqon va jangovar arqonlar (ba’zi zallarda gilam zonasida). Ilovada har bir trenajor ochilganda uning qaysi zonada ekani yozilgan.'],
   ['🔥', 'Avval qizining', 'Har mashg‘ulotdan oldin 5 daqiqa yo‘lakda yuring yoki velotrenajor aylantiring.'],
   ['🔧', 'Trenajorni o‘zingizga sozlang', 'O‘rindiq balandligi va tayanchlarni sozlang. Og‘irlikni pin (temir tayoqcha) bilan plastinalar ustunidan tanlang — har doim eng yengilidan boshlang.'],
   ['🐢', 'Sekin va nazorat bilan', 'Ko‘tarish 2 soniya, tushirish 3 soniya. Texnika og‘irlikdan muhim.'],
@@ -982,10 +1406,10 @@ const HOW_TO = [
   ['2️⃣', 'Yuqoridagi tugmalar nima uchun?', '“Bugungi reja” — avtomatik tanlov, odatda aynan shuni bajarasiz, tugmalarni bosish shart emas. Boshqa tugmalar (Kuch A, Kuch B, Kardio…) faqat reja kunidan boshqa kuni kelsangiz yoki boshqa mashg‘ulot xohlasangiz kerak.'],
   ['3️⃣', 'Mashqni o‘rganing', 'Trenajor rasmini bossangiz — animatsiya, trenajorning o‘zbekcha, inglizcha va ruscha nomi, uni qanday sozlash va qanday bajarish chiqadi. Birinchi marta har bir trenajorni shu yerda ko‘rib oling, keyin zalda topasiz. Trenajor band bo‘lsa, shu oynaning pastida o‘xshash mashqlar turadi.'],
   ['4️⃣', 'Bajaring va belgilang', 'Odatda 2 yondashuv (set) × 12 takror. Yondashuvlar orasida 60–90 soniya dam oling (⏱ tugmalari). Mashq tugagach, chap tomondagi doirani bosing. Hammasi belgilansa, kun bajarilgan hisoblanadi va 🔥 seriya o‘sadi.'],
-  ['5️⃣', 'Kardio kunlari', '“Taymer bilan boshlash” ni bosing — taymer tezlik, qiyalik va qarshilikni aytib boradi va animatsiya ko‘rsatadi. Taymer ishlayotganda ekran o‘chmaydi.'],
+  ['5️⃣', 'Kardio va taymer', '“Kardio” bo‘limida barcha kardio mashqlari ko‘rinib turadi — har birining yonida ▶ tugmasi bor: bossangiz taymer boshlanadi. Taymer tepada soniyalarni sanaydi, pastda katta “Pauza” va “Keyingisi ›” (o‘tkazib yuborish) tugmalari turadi. Taymer ishlayotganda ekran o‘chmaydi.'],
   ['🎯', 'Birinchi kun', 'Birinchi marta har mashqdan 1–2 yondashuv va eng yengil og‘irlik yetarli; butun mashg‘ulot 45–60 daqiqadan oshmasin. Imkon bo‘lsa, trenerdan zalni ko‘rsatib berishini so‘rang.'],
   ['🗓', 'Haftada 3 marta borsangiz', 'Hafta kunlariga bog‘lanib qolmang: har safar zalga kelganda tugmalardan ketma-ket tanlang — Kuch A → Kuch B → Kuch A (keyingi hafta: Kuch B → Kuch A → Kuch B). Imkoni bo‘lsa, orada 1–2 marta kardio qo‘shing.'],
-  ['ℹ️', 'Boshqa bo‘limlar', '“Reja” — butun haftani ko‘rish uchun (mashq shu yerda bajarilmaydi). “Mashqlar” — barcha trenajorlarni o‘rganish va “Zalga birinchi marta” qo‘llanmasi. “Vazn” — vazningizni yozib boring va vazn tashlash qoidalarini o‘qing.'],
+  ['ℹ️', 'Boshqa bo‘limlar', '“Reja” — butun haftani ko‘rish uchun (mashq shu yerda bajarilmaydi). “Kardio” — barcha kardio mashqlari, taymer va haftalik daqiqalar. “Mashqlar” — barcha trenajorlarni o‘rganish va “Zalga birinchi marta” qo‘llanmasi. “Vazn” — vazningizni yozib boring va vazn tashlash qoidalarini o‘qing.'],
 ];
 
 // Ruscha nomlar (lotin yozuvida): o‘zbek zallarida trenerlar ko‘pincha shunday atashadi
@@ -996,13 +1420,18 @@ const RU = {
   chestpress: 'jim ot grudi (v trenajore)', pecdeck: 'babochka', latpull: 'verxnyaya tyaga', seatrow: 'nijnyaya (gorizontalnaya) tyaga',
   backext: 'giperekstenziya', shpress: 'jim ot plech', cable: 'blok / krossover', abmach: 'press-trenajor',
   captain: 'podyom nog v uprore (brusya)', assist: 'gravitron', mat: 'kovrik (zona rastyajki)',
+  recumbent: 'gorizontalnyy velotrenajor', spinbike: 'sayk-velotrenajor (spin-bayk)', airbike: 'ayrbayk (velotrenajor s vozdushnym soprotivleniem)',
+  skierg: 'ski-erg (lyzhnyy trenajor)', rope: 'skakalka', step: 'step-platforma', ropes: 'kanaty (battle ropes)',
 };
 Object.entries(RU).forEach(([k, v]) => { EQUIP[k].ru = v; });
 
 // Trenajor band bo‘lsa: xuddi shu mushaklarni ishlatadigan o‘xshash mashqlar
 const ALT = {
-  tread_walk: ['elliptical', 'velo', 'stairs'], tread_incline: ['stairs', 'elliptical', 'velo'], tread_run: ['elliptical', 'rower', 'velo'],
-  elliptical: ['velo', 'tread_incline'], velo: ['elliptical', 'tread_walk'], rower: ['elliptical', 'velo'], stairs: ['tread_incline', 'elliptical'],
+  tread_walk: ['elliptical', 'recumbent', 'velo'], tread_incline: ['stairs', 'stepup', 'elliptical'], tread_run: ['elliptical', 'rower', 'airbike'],
+  elliptical: ['velo', 'recumbent', 'tread_incline'], velo: ['recumbent', 'spin', 'elliptical'], rower: ['skierg', 'elliptical', 'airbike'], stairs: ['tread_incline', 'stepup', 'elliptical'],
+  recumbent: ['velo', 'elliptical', 'tread_walk'], spin: ['velo', 'airbike', 'recumbent'], airbike: ['spin', 'rower', 'skierg'], skierg: ['rower', 'airbike', 'battle'],
+  jumprope: ['stepjack', 'march', 'tread_run'], stepup: ['stairs', 'tread_incline', 'march'], battle: ['skierg', 'rower', 'stepjack'],
+  march: ['stepjack', 'tread_walk', 'stepup'], stepjack: ['march', 'jumprope', 'elliptical'],
   legpress: ['goblet', 'smithsq'], calf: ['tread_incline', 'stairs'], legext: ['legpress', 'goblet'], legcurl: ['dbrdl', 'legpress'], hipabd: ['glutekick', 'hipadd'], hipadd: ['hipabd', 'dblunge'],
   smithsq: ['goblet', 'legpress'], goblet: ['legpress', 'smithsq'], dbrdl: ['legcurl', 'backext'], dblunge: ['legpress', 'goblet'], glutekick: ['hipabd', 'dbrdl'],
   chestpress: ['dbbench', 'pecdeck'], pecdeck: ['chestpress', 'dbbench'], dbbench: ['chestpress', 'pecdeck'],

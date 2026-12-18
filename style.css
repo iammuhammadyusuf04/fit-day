@@ -30,10 +30,10 @@ nav {
   border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
 }
 nav button {
-  flex: 1; border: 0; background: none; color: var(--muted); padding: 8px 0 10px;
-  font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  flex: 1; min-width: 0; border: 0; background: none; color: var(--muted); padding: 8px 0 10px;
+  font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px;
 }
-nav button i { font-style: normal; font-size: 22px; }
+nav button i { font-style: normal; font-size: 21px; }
 nav button.on { color: var(--green); font-weight: 600; }
 button.btn {
   background: var(--green); color: #fff; border: 0; border-radius: 12px;
@@ -91,25 +91,48 @@ button.btn.run { margin: 12px 0 6px; }
 #sheet h3 { margin: 12px 0 4px; font-size: 15px; color: var(--muted); }
 #sheet ol { padding-left: 20px; margin: 0 0 12px; }
 #sheet li { margin-bottom: 6px; }
-#circuit { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 25; color: #fff; background: #c2410c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); text-align: center; transition: background .3s; }
+/* --- Kardio taymeri: tepada katta soniyalar, pastda doim ko‘rinadigan tugmalar --- */
+#circuit { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 25; color: #fff; background: #c2410c; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom)); text-align: center; transition: background .3s; overflow: hidden; }
 #circuit[hidden] { display: none; }
-#circuit.ready { background: #475569; }
-#circuit.warm, #circuit.cool { background: #0f766e; }
-#circuit.rest { background: #1d4ed8; }
+#circuit.ready, #mini.ready { background: #475569; }
+#circuit.warm, #circuit.cool, #mini.warm, #mini.cool { background: #0f766e; }
+#circuit.rest, #mini.rest { background: #1d4ed8; }
 #circuit.done { background: #15803d; }
-#cPhase { font-size: 18px; font-weight: 700; letter-spacing: 3px; }
-#cNum { font-size: 112px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
-#cName { font-size: 26px; font-weight: 700; line-height: 1.2; max-width: 360px; }
-#cTip { font-size: 16px; opacity: .9; max-width: 360px; min-height: 2.6em; }
-#cMeta, #cNext { font-size: 14px; opacity: .9; }
-#circuit.rest #cNext { font-size: 20px; font-weight: 700; opacity: 1; }
-#cBarBox { width: 100%; max-width: 360px; height: 8px; background: rgba(255,255,255,.3); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+#cTop { flex: none; width: 100%; max-width: 420px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#cTop button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.22); color: #fff; font-size: 20px; padding: 0; line-height: 1; }
+#cPhase { flex: 1; font-size: 17px; font-weight: 700; letter-spacing: 3px; }
+#cNum { flex: none; font-size: clamp(76px, 24vw, 128px); font-weight: 800; line-height: 1.02; font-variant-numeric: tabular-nums; }
+#cBarBox { flex: none; width: 100%; max-width: 420px; height: 8px; background: rgba(255,255,255,.3); border-radius: 99px; overflow: hidden; }
 #cBar { height: 100%; width: 0; background: #fff; }
-#circuit .ctl { display: flex; gap: 8px; width: 100%; max-width: 360px; margin-top: 8px; }
-#circuit .ctl button { flex: 1; background: #fff; color: #111; border: 0; border-radius: 12px; padding: 13px 6px; font-size: 15px; font-weight: 600; }
+#circuit.free #cBarBox { visibility: hidden; }
+#cMeta, #cTotal { flex: none; font-size: 14px; opacity: .92; min-height: 1.35em; }
+#cMid { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; overflow-y: auto; }
+#cName { font-size: 24px; font-weight: 700; line-height: 1.2; max-width: 400px; }
+#cTip { font-size: 16px; opacity: .92; max-width: 400px; }
+#cNext { font-size: 14px; opacity: .9; }
+#circuit.rest #cNext { font-size: 19px; font-weight: 700; opacity: 1; }
+#circuit .ctl { flex: none; display: flex; gap: 8px; width: 100%; max-width: 420px; }
+#circuit .ctl button { flex: 1; min-height: 58px; background: #fff; color: #111; border: 0; border-radius: 14px; padding: 8px 6px; font-size: 17px; font-weight: 700; }
+#circuit .ctl #cBack { flex: 0 0 64px; font-size: 28px; padding: 0; }
+#circuit .ctl #cPause, #circuit .ctl #cSkip { flex: 1.4; }
 #circuit .fin { display: none; }
-#circuit.done .run { display: none; }
+#circuit.done .run, #circuit.done #cTop button { display: none; }
 #circuit.done .fin { display: flex; }
+#circuit.done #cTop { min-height: 44px; }
+#circuit.paused #cNum { opacity: .5; }
+@media (prefers-reduced-motion: no-preference) { #circuit.paused #cNum { animation: pz 1.2s ease-in-out infinite; } }
+@keyframes pz { 50% { opacity: .22; } }
+
+/* Kichraytirilgan taymer: ekran tepasida doim ko‘rinadi */
+#mini { position: fixed; top: 0; left: 0; right: 0; z-index: 22; display: flex; align-items: center; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px 14px; background: #c2410c; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+#mini[hidden] { display: none; }
+#miniOpen { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; background: none; border: 0; color: #fff; padding: 0; text-align: left; }
+#miniPhase { font-size: 11px; letter-spacing: 2px; font-weight: 700; opacity: .9; }
+#miniName { max-width: 100%; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#miniNum { flex: none; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#mini button:not(#miniOpen) { flex: none; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.24); color: #fff; font-size: 20px; padding: 0; line-height: 1; }
+body.has-mini { padding-top: calc(54px + env(safe-area-inset-top)); }
+body.has-mini header { top: calc(54px + env(safe-area-inset-top)); padding-top: 12px; }
 
 /* --- Mashqlar kutubxonasi --- */
 .prow .name { font-weight: 600; }
@@ -117,7 +140,7 @@ button.btn.run { margin: 12px 0 6px; }
 button.add { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--green); background: none; color: var(--green); font-size: 22px; line-height: 1; padding: 0; flex: none; }
 button.add.on { background: var(--green); color: #fff; }
 button.info.del { color: var(--muted); font-size: 18px; }
-.prow .btn.sm { flex: none; min-width: 44px; }
+.prow .btn.sm, .ex .btn.sm { flex: none; min-width: 44px; }
 input[type=search] { -webkit-appearance: none; appearance: none; margin: 8px 0 10px; }
 
 /* --- Zal: trenajor rasmlari, animatsiya, ma'lumot oynasi --- */
@@ -142,9 +165,10 @@ details.first summary h2 { margin: 0; }
 details.first summary::after { content: 'ochish ›'; flex: none; font-size: 13px; color: var(--green); }
 details.first[open] summary::after { content: 'yopish ˅'; }
 .ft { padding: 8px 0; border-top: 1px solid var(--line); margin-top: 8px; }
-#cScene { width: min(300px, 78vw); border-radius: 14px; overflow: hidden; background: #eef2f7; margin-bottom: 2px; }
-#cScene svg { width: 100%; height: auto; display: block; }
-@media (max-height: 720px) { #cScene { display: none !important; } #cNum { font-size: 84px; } }
+/* Animatsiya ekran balandligiga qarab kichrayadi (taymer va tugmalar doim joyida qoladi) */
+#cScene { position: relative; flex: 0 1 auto; min-height: 72px; aspect-ratio: 3 / 2; width: min(300px, 78vw, calc((100vh - 440px) * 1.5)); width: min(300px, 78vw, calc((100dvh - 440px) * 1.5)); border-radius: 14px; overflow: hidden; background: #eef2f7; margin-bottom: 2px; }
+#cScene svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+@media (max-height: 520px) { #cScene { display: none !important; } }
 @media (max-width: 360px) { button.thumb { width: 76px; } }
 
 .eqn { font-size: 12.5px; font-weight: 600; color: var(--green); margin: 1px 0 2px; }
@@ -154,3 +178,12 @@ details.first[open] summary::after { content: 'yopish ˅'; }
 .chips.alt { margin: 4px 0 14px; }
 .chips.alt .chip { text-align: left; }
 .hint { margin: -6px 0 12px 36px; }
+
+/* --- Kardio bo‘limi --- */
+.acts { gap: 8px; }
+.kmin { font-size: 13px; margin: 6px 0 0; }
+.tip .chip { margin-top: 6px; }
+.card .btn + .btn { margin-top: 8px; }
+button.btn.runb { white-space: nowrap; max-width: 100%; }
+.ex .grow button.btn, .prow .grow button.btn { margin-top: 6px; }
+@media (max-width: 360px) { button.runb .rm { display: none; } }
